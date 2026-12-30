@@ -38,27 +38,24 @@ P300 dataset BI2015b from a "Brain Invaders" experiment.
 
 ## Participants
 
-- **Number of subjects**: 44
-- **Health status**: patients
-- **Clinical population**: Healthy
-- **Age**: mean=23.7, std=3.19
-- **Gender distribution**: male=36, female=14
-- **BCI experience**: mostly students and young researchers
+- **Number of subjects**: 44, recorded in pairs
+- **Health status**: healthy
 - **Species**: human
+
+The source record gives no ages, sexes or BCI experience.
 
 ## Experimental Protocol
 
 - **Paradigm**: p300
 - **Number of classes**: 2
 - **Class labels**: Target, NonTarget
-- **Study design**: Three game sessions with different flash durations (110ms, 80ms, 50ms), with resting state and eyes closed conditions recorded before and after. Subjects were instructed to limit eye blinks, head movements and face muscular contractions.
+- **Study design**: Pairs of subjects played the multi-user version of Brain Invaders in four randomised conditions (Cooperation 1-Target, Cooperation 2-Targets, Competition 1-Target, Competition 2-Targets).
 - **Feedback type**: visual (game interface with reward screen)
 - **Stimulus type**: visual flash
 - **Stimulus modalities**: visual
 - **Primary modality**: visual
 - **Mode**: online
 - **Training/test split**: False
-- **Instructions**: Players had up to eight attempts to destroy the target symbol per level. Target symbol identification using oddball paradigm with 36 aliens flashing in pseudo-random groups of six symbols.
 
 ## HED Event Annotations
 
@@ -81,14 +78,11 @@ Schema: HED 8.4.0 | Browse: https://www.hedtags.org/hed-schema-browser
 ## Paradigm-Specific Parameters
 
 - **Detected paradigm**: p300
-- **Number of targets**: 1
-- **Number of repetitions**: 12
 
 ## Data Structure
 
-- **Trials**: variable per subject (up to 8 attempts per level, 9 levels per session, 3 sessions)
-- **Blocks per session**: 9
-- **Trials context**: per session (9 levels per session, 3 sessions with different flash durations)
+- **Trials**: variable per subject
+- **Runs**: 4, one per condition (Cooperation 1-Target, Cooperation 2-Targets, Competition 1-Target, Competition 2-Targets)
 
 ## Preprocessing
 
@@ -103,16 +97,11 @@ Schema: HED 8.4.0 | Browse: https://www.hedtags.org/hed-schema-browser
 
 ## Cross-Validation
 
-- **Evaluation type**: cross_session
-
-## Performance (Original Study)
-
-- **Note**: Real-time adaptive classifier used during experiment, performance variable per subject
+- **Evaluation type**: within_session
 
 ## BCI Application
 
 - **Applications**: gaming
-- **Environment**: small room with a surface of four meters square, containing a 24' screen
 - **Online feedback**: True
 
 ## Tags
@@ -123,9 +112,9 @@ Schema: HED 8.4.0 | Browse: https://www.hedtags.org/hed-schema-browser
 
 ## Documentation
 
-- **Description**: EEG recordings of 50 subjects playing to a visual P300 Brain-Computer Interface (BCI) videogame named Brain Invaders. The interface uses the oddball paradigm on a grid of 36 symbols (1 Target, 35 Non-Target) that are flashed pseudo-randomly to elicit the P300 response. Three conditions: flash duration 50ms, 80ms or 110ms.
-- **DOI**: 10.5281/zenodo.3266930
-- **Associated paper DOI**: hal-02172347
+- **Description**: EEG recordings of 44 subjects playing in pair to the multi-user version of a visual P300 Brain-Computer Interface (BCI) named Brain Invaders. The interface uses the oddball paradigm on a grid of 36 symbols (1 or 2 Target, 35 or 34 Non-Target) that are flashed pseudo-randomly to elicit the P300 response. Four randomised conditions: Cooperation 1-Target, Cooperation 2-Targets, Competition 1-Target, Competition 2-Targets.
+- **DOI**: 10.5281/zenodo.3267307
+- **Technical report**: https://hal.archives-ouvertes.fr/hal-02173913
 - **License**: CC-BY-4.0
 - **Investigators**: Louis Korczowski, Martine Cederhout, Anton Andreev, Grégoire Cattan, Pedro Luiz Coelho Rodrigues, Violette Gautheret, Marco Congedo
 - **Senior author**: Marco Congedo
@@ -133,22 +122,22 @@ Schema: HED 8.4.0 | Browse: https://www.hedtags.org/hed-schema-browser
 - **Address**: GIPSA-lab, 11 rue des Mathématiques, Grenoble Campus BP46, F-38402, France
 - **Country**: France
 - **Repository**: Zenodo
-- **Data URL**: https://doi.org/10.5281/zenodo.3266930
+- **Data URL**: https://doi.org/10.5281/zenodo.3267307
 - **Publication year**: 2019
 - **Ethics approval**: Ethical Committee of the University of Grenoble Alpes (Comité d'Ethique pour la Recherche Non-Interventionnelle)
 - **Keywords**: Electroencephalography (EEG), P300, Brain-Computer Interface, Experiment
 
 ## Abstract
 
-We describe the experimental procedures for an experiment dataset that we have made publicly available at https://doi.org/10.5281/zenodo.3266930 in mat and csv formats. This dataset contains electroencephalographic (EEG) recordings of 50 subjects playing to a visual P300 Brain-Computer Interface (BCI) videogame named Brain Invaders. The interface uses the oddball paradigm on a grid of 36 symbols (1 Target, 35 Non-Target) that are flashed pseudo-randomly to elicit the P300 response. EEG data were recorded using 32 active wet electrodes with three conditions: flash duration 50ms, 80ms or 110ms. The experiment took place at GIPSA-lab, Grenoble, France, in 2015.
+This dataset contains electroencephalographic (EEG) recordings of 44 subjects playing in pair to the multi-user version of a visual P300 Brain-Computer Interface (BCI) named Brain Invaders. The interface uses the oddball paradigm on a grid of 36 symbols (1 or 2 Target, 35 or 34 Non-Target) that are flashed pseudo-randomly to elicit the P300 response. EEG data were recorded using 32 active wet electrodes per subject (total: 64 electrodes) during four randomised conditions (Cooperation 1-Target, Cooperation 2-Targets, Competition 1-Target, Competition 2-Targets). The experiment took place at GIPSA-lab, Grenoble, France, in 2015.
 
 ## Methodology
 
-The experiment consisted of three game sessions of Brain Invaders of 9 levels each with different flash duration (110ms, 80ms, 50ms). Before and after the three game sessions, around one minute of resting state and eyes closed conditions were recorded. The interface is composed of 36 aliens. A repetition is composed of 12 flashes of pseudo-random groups of six symbols chosen in such a way that after each repetition each symbol has flashed exactly two times. The ratio of Target versus non-Target is one-to-five. During the experiment, the output of a real-time adaptive Riemannian Minimum Distance to Mean (RMDM) classifier was used for assessing the participants' command. This scheme allows a calibration-free classifier.
+See the technical report for the full description of the experiment: https://hal.archives-ouvertes.fr/hal-02173913
 
 ## References
 
-Korczowski, L., Cederhout, M., Andreev, A., Cattan, G., Rodrigues, P. L. C., Gautheret, V., & Congedo, M. (2019). Brain Invaders Cooperative versus Competitive: Multi-User P300-based Brain-Computer Interface Dataset (BI2015b) https://hal.archives-ouvertes.fr/hal-02172347
+Korczowski, L., Cederhout, M., Andreev, A., Cattan, G., Rodrigues, P. L. C., Gautheret, V., & Congedo, M. (2019). Brain Invaders Cooperative versus Competitive: Multi-User P300-based Brain-Computer Interface Dataset (BI2015b) https://hal.archives-ouvertes.fr/hal-02173913
 Appelhoff, S., Sanderson, M., Brooks, T., Vliet, M., Quentin, R., Holdgraf, C., Chaumon, M., Mikulan, E., Tavabi, K., Hochenberger, R., Welke, D., Brunner, C., Rockhill, A., Larson, E., Gramfort, A. and Jas, M. (2019). MNE-BIDS: Organizing electrophysiological data into the BIDS format and facilitating their analysis. Journal of Open Source Software 4: (1896). https://doi.org/10.21105/joss.01896
 
 Pernet, C. R., Appelhoff, S., Gorgolewski, K. J., Flandin, G., Phillips, C., Delorme, A., Oostenveld, R. (2019). EEG-BIDS, an extension to the brain imaging data structure for electroencephalography. Scientific Data, 6, 103. https://doi.org/10.1038/s41597-019-0104-8
