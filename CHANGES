@@ -1,0 +1,3 @@
+1.0.6 2026-12-30
+  - Source URL, references and README now describe BI2015b (https://doi.org/10.5281/zenodo.3267307, https://hal.archives-ouvertes.fr/hal-02173913). They pointed to BI2015a and described its subjects, flash durations and sessions.
+  - Removed age 23.7 and the BCI experience text from every row of participants.tsv. Both are group descriptions of BI2015a; the BI2015b record gives neither.
